@@ -2,13 +2,13 @@
 
 Статический сайт на [Hugo](https://gohugo.io) (extended, 0.172+). Публикуется на GitHub Pages через GitHub Actions при каждом пуше в `main`.
 
-- Сайт: https://shaposhnikoff.github.io/lena/
-- Админка для редактирования текстов: https://shaposhnikoff.github.io/lena/admin/
+- Сайт: https://lena.shaposhnikoff.dev/
+- Админка для редактирования текстов: https://lena.shaposhnikoff.dev/admin/
 
 ## Локально
 
 ```bash
-hugo server            # http://localhost:1313/lena/
+hugo server            # http://localhost:1313/
 hugo --gc --minify     # сборка в ./public
 ```
 
@@ -59,7 +59,7 @@ GitHub Pages не выполняет серверный код, поэтому �
 `.github/workflows/deploy.yml`: Hugo extended → `hugo --gc --minify` с `baseURL` из `actions/configure-pages` → `actions/deploy-pages`.
 В настройках репозитория: **Settings → Pages → Source: GitHub Actions**.
 
-Свой домен: добавить его в Settings → Pages → Custom domain, положить `static/CNAME` с доменом и поменять `baseURL` в `hugo.toml` (а также `site_url` в `static/admin/config.yml`).
+Домен `lena.shaposhnikoff.dev` задан в Settings → Pages → Custom domain и продублирован в `static/CNAME`. DNS: CNAME-запись `lena` → `shaposhnikoff.github.io`. После выпуска сертификата включить **Enforce HTTPS**. При смене домена поменять `baseURL` в `hugo.toml`, `site_url` в `static/admin/config.yml` и `static/CNAME`.
 
 ## Второй язык (EN)
 

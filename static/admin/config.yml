@@ -11,8 +11,8 @@ backend:
     update: "content: оновлено {{collection}} «{{slug}}»"
     delete: "content: видалено {{collection}} «{{slug}}»"
 
-site_url: https://shaposhnikoff.github.io/lena/
-display_url: https://shaposhnikoff.github.io/lena/
+site_url: https://lena.shaposhnikoff.dev/
+display_url: https://lena.shaposhnikoff.dev/
 media_folder: assets/images
 public_folder: images
 
