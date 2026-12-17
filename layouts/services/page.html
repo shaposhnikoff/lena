@@ -1,0 +1,76 @@
+{{ define "main" }}
+{{- $d := partial "data.html" . -}}
+{{- $pricing := partial "pricing-on.html" . -}}
+{{- $l := partial "contact-links.html" . -}}
+{{- $n := 0 -}}
+<section class="container page-hero" data-partial="services/single-hero">
+  {{ partial "breadcrumbs.html" . }}
+  <div class="page-hero__row">
+    <div class="page-hero__text">
+      <p class="eyebrow">{{ i18n "serviceLabel" }}</p>
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{- with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ end }}
+      {{- if not (and $pricing .Params.priceFrom) }}
+      <div class="btn-row">
+        <a class="btn btn--accent" href="#contact">{{ i18n "cta" }}</a>
+        <a class="btn btn--outline" href="{{ $l.telegram }}">{{ partial "icon.html" (dict "name" "telegram" "size" 20) }}{{ i18n "writeTelegram" }}</a>
+      </div>
+      {{- end }}
+    </div>
+    {{- if and $pricing .Params.priceFrom }}
+    <aside class="price-card">
+      <span class="eyebrow muted">{{ i18n "price" }}</span>
+      <span class="price-card__value">{{ i18n "from" }} <strong>{{ .Params.priceFrom }}</strong> {{ .Params.priceUnit | default "грн/міс" }}</span>
+      <a class="btn btn--accent" href="#contact">{{ i18n "cta" }}</a>
+    </aside>
+    {{- end }}
+  </div>
+</section>
+
+{{- with .Params.included }}
+{{- $n = add $n 1 }}
+<section class="container section section--flush-top section-head" data-partial="services/included">
+  {{ partial "section-label.html" (dict "num" (printf "%02d" $n) "label" (i18n "included")) }}
+  <ul class="checklist">
+    {{- range . }}
+    <li><span class="card__icon">{{ partial "icon.html" (dict "name" "check" "size" 22 "stroke" 1.8) }}</span><span>{{ . }}</span></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- if and $pricing .Params.prices }}
+{{- $n = add $n 1 }}
+<section class="section section--band" data-partial="sections/pricing">
+  <div class="container section-head">
+    {{ partial "section-label.html" (dict "num" (printf "%02d" $n) "label" (i18n "price")) }}
+    <div class="split">
+      <p class="split__aside muted">{{ .Params.priceNote | default $d.pricing.intro }}</p>
+      <div class="split__main">{{ partial "price-table.html" (dict "rows" .Params.prices "colLabel" (i18n "variant")) }}</div>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- $n = add $n 1 }}
+<section class="container section section-head" data-partial="sections/process">
+  {{ partial "section-label.html" (dict "num" (printf "%02d" $n) "label" (i18n "label_process")) }}
+  {{ partial "steps.html" (dict "steps" (.Params.steps | default $d.process.steps)) }}
+</section>
+
+{{- with .Content }}
+<section class="container section section--flush-top">
+  <div class="prose">{{ . }}</div>
+</section>
+{{- end }}
+
+{{- with .Params.faq }}
+{{- $n = add $n 1 }}
+<section class="container section section--flush-top section-head" data-partial="sections/faq">
+  {{ partial "section-label.html" (dict "num" (printf "%02d" $n) "label" (i18n "serviceFaq")) }}
+  <div class="split"><div class="split__main">{{ partial "faq-list.html" (dict "items" . "openFirst" true) }}</div></div>
+</section>
+{{- end }}
+
+{{ partial "cta-band.html" . }}
+{{ end }}

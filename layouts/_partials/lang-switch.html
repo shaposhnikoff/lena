@@ -1,0 +1,9 @@
+{{- /* Перемикач мов — зʼявляється, коли в hugo.toml увімкнено другу мову */ -}}
+{{- if gt (len .AllTranslations) 1 }}
+<div class="lang-switch">
+  {{- range $i, $t := .AllTranslations }}
+    {{- if $i }}<span class="lang-switch__sep" aria-hidden="true">/</span>{{ end }}
+    <a href="{{ $t.RelPermalink }}" hreflang="{{ $t.Language.Lang }}"{{ if eq $t.Language.Lang $.Language.Lang }} aria-current="true"{{ end }}>{{ $t.Language.Label }}</a>
+  {{- end }}
+</div>
+{{- end }}

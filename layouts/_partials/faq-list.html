@@ -1,0 +1,9 @@
+{{- /* FAQ на нативних details/summary — працює без JS. Параметри: items ({q, a}), openFirst */ -}}
+<div class="faq">
+  {{- range $i, $it := .items }}
+  <details{{ if and (eq $i 0) $.openFirst }} open{{ end }}>
+    <summary>{{ $it.q }}</summary>
+    <div class="faq__answer">{{ $it.a | markdownify }}</div>
+  </details>
+  {{- end }}
+</div>

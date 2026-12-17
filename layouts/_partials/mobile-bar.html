@@ -1,0 +1,6 @@
+{{- $l := partial "contact-links.html" . -}}
+<nav class="mobile-bar" aria-label="{{ i18n "quickContact" }}" data-partial="partials/mobile-contact-bar">
+  <a class="is-telegram" href="{{ $l.telegram }}">{{ partial "icon.html" (dict "name" "telegram" "size" 20) }}Telegram</a>
+  <a class="is-viber" href="{{ $l.viber }}">{{ partial "icon.html" (dict "name" "viber" "size" 20) }}Viber</a>
+  <a class="is-call" href="{{ $l.phone }}">{{ partial "icon.html" (dict "name" "phone" "size" 20) }}{{ i18n "call" }}</a>
+</nav>

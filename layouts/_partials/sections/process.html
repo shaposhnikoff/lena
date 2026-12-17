@@ -1,0 +1,5 @@
+<section id="process" class="container section section-head reveal" data-partial="sections/process">
+  {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_process")) }}
+  <h2 class="h2">{{ .d.process.title }}</h2>
+  {{ partial "steps.html" (dict "steps" .d.process.steps) }}
+</section>

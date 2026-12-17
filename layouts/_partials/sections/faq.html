@@ -1,0 +1,16 @@
+{{- $f := .d.faq -}}
+{{- $pricing := partial "pricing-on.html" .page -}}
+{{- $items := slice -}}
+{{- range $f.items }}{{ if or (not .pricing) $pricing }}{{ $items = $items | append . }}{{ end }}{{ end -}}
+<section id="faq" class="container section section-head reveal" data-partial="sections/faq">
+  {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_faq")) }}
+  <div class="split">
+    <div class="split__aside">
+      <h2 class="h2">{{ $f.title }}</h2>
+      <p class="muted">{{ i18n "notFoundAnswer" }} <a href="#contacts"><strong>{{ i18n "writeMe" }}</strong></a> — {{ i18n "answerPersonally" }}</p>
+    </div>
+    <div class="split__main">
+      {{ partial "faq-list.html" (dict "items" $items "openFirst" true) }}
+    </div>
+  </div>
+</section>

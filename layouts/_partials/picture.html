@@ -1,0 +1,28 @@
+{{- /*
+  Адаптивне зображення через Hugo image processing (WebP + srcset).
+  Параметри: src (шлях у assets/) або res (ресурс сторінки), alt, label (для плейсхолдера),
+  ratio (4x5 | 3x2 | 16x9 | 16x10 | 2x1), class, sizes, eager (bool).
+  Немає зображення — показується плейсхолдер із підписом.
+*/ -}}
+{{- $img := .res -}}
+{{- if not $img -}}{{- with .src -}}{{- $img = resources.Get . -}}{{- end -}}{{- end -}}
+{{- $ratio := .ratio | default "4x5" -}}
+{{- $class := printf "media ratio-%s %s" $ratio (.class | default "") -}}
+{{- if and $img (ne $img.MediaType.SubType "svg") -}}
+  {{- $srcset := slice -}}
+  {{- range slice 480 800 1200 1600 -}}
+    {{- if le . $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx webp q82" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $main := $img.Resize (printf "%dx webp q82" (math.Min 800 $img.Width | int)) -}}
+  <img class="{{ $class }}" src="{{ $main.RelPermalink }}"
+    {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $.sizes | default "(min-width: 1200px) 560px, 100vw" }}"{{ end }}
+    width="{{ $main.Width }}" height="{{ $main.Height }}" alt="{{ .alt }}"
+    {{- if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+{{- else if $img -}}
+  <img class="{{ $class }}" src="{{ $img.RelPermalink }}" alt="{{ .alt }}" loading="lazy">
+{{- else -}}
+  <div class="{{ $class }} placeholder" role="img" aria-label="{{ .label }}">{{ .label }}</div>
+{{- end -}}

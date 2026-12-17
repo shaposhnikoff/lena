@@ -1,0 +1,18 @@
+# Порядок секцій головної сторінки.
+# enabled: false — секцію приховано (номери інших перераховуються автоматично).
+# nav: true — посилання в меню шапки.
+sections:
+  - id: hero
+  - id: about
+    nav: true
+  - id: services
+    nav: true
+  - id: process
+  - id: pricing
+    nav: true
+    enabled: false   # ціни приховані, поки не вирішено з платними послугами
+  - id: reviews
+    nav: true
+  - id: faq
+    nav: true
+  - id: contacts

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="container section section-head" data-partial="services/list">
+  {{ partial "breadcrumbs.html" . }}
+  <div class="page-intro">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.lead }}<p>{{ . }}</p>{{ end }}
+  </div>
+  <div class="cards">
+    {{- range .Pages.ByWeight }}
+    <a class="card card--link" href="{{ .RelPermalink }}">
+      {{- with .Params.icon }}<span class="card__icon">{{ partial "icon.html" (dict "name" . "size" 32 "stroke" 1.4) }}</span>{{ end }}
+      <h2 class="card__title">{{ .Title }}</h2>
+      {{- with .Params.lead }}<p class="card__text">{{ . }}</p>{{ end }}
+      <span class="link-more">{{ i18n "more" }} →</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{ partial "cta-band.html" . }}
+{{ end }}

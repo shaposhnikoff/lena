@@ -1,0 +1,16 @@
+{{- /* Таблиця цін. Параметри: rows ({service, note, price, unit}), colLabel */ -}}
+<div class="table-wrap">
+  <table class="price-table">
+    <thead>
+      <tr><th scope="col">{{ .colLabel | default (i18n "service") }}</th><th scope="col">{{ i18n "price" }}</th></tr>
+    </thead>
+    <tbody>
+      {{- range .rows }}
+      <tr>
+        <th scope="row">{{ .service }}{{ with .note }}<span class="price-table__note">{{ . }}</span>{{ end }}</th>
+        <td>{{ i18n "from" }} <strong>{{ .price }}</strong> {{ .unit }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

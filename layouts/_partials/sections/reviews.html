@@ -1,0 +1,16 @@
+{{- $r := .d.reviews -}}
+<section id="reviews" class="section section--band" data-partial="sections/reviews">
+  <div class="container section-head reveal">
+    {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_reviews")) }}
+    <h2 class="h2">{{ $r.title }}</h2>
+    <div class="cards">
+      {{- range $r.items }}
+      <figure class="review">
+        {{- if .placeholder }}<span class="review__badge">{{ i18n "reviewPlaceholder" }}</span>{{ end }}
+        <blockquote>{{ .quote }}</blockquote>
+        <figcaption><strong>{{ .name }}</strong>{{ with .meta }}<span class="muted">{{ . }}</span>{{ end }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>

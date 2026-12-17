@@ -1,0 +1,22 @@
+{{- $s := .d.site -}}
+{{- $l := partial "contact-links.html" .page -}}
+<section class="container hero" data-partial="sections/hero">
+  <div class="hero__text">
+    <p class="eyebrow hero__eyebrow"><span>{{ $s.role }}</span><span class="muted">· {{ $s.city }}</span></p>
+    <h1 class="hero__title">{{ $s.fullName }}</h1>
+    <p class="hero__promise">{{ $s.promise.lead }} <span class="hand-underline">{{ $s.promise.accent }}<svg aria-hidden="true" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M2 9 C 40 3, 92 3, 130 7 S 186 11, 198 4" fill="none" stroke="#B5573B" stroke-width="2.4" stroke-linecap="round"/></svg></span>.</p>
+    <p class="hero__intro">{{ $s.intro }}</p>
+    <div class="btn-row">
+      <a class="btn btn--accent" href="#contacts">{{ i18n "cta" }}</a>
+      <a class="btn btn--outline" href="{{ $l.telegram }}">{{ partial "icon.html" (dict "name" "telegram" "size" 20) }}{{ i18n "writeTelegram" }}</a>
+    </div>
+    {{- with $s.trust }}
+    <p class="trust-row">
+      {{- range $i, $t := . }}{{ if $i }}<span class="trust-row__sep" aria-hidden="true">|</span>{{ end }}<span>{{ $t }}</span>{{ end -}}
+    </p>
+    {{- end }}
+  </div>
+  <figure class="hero__figure">
+    {{ partial "picture.html" (dict "src" $s.portrait "alt" $s.portraitAlt "label" (i18n "placeholderPortrait") "ratio" "4x5" "eager" true "sizes" "(min-width: 1200px) 560px, (min-width: 960px) 46vw, 100vw") }}
+  </figure>
+</section>

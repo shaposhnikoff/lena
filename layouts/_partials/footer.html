@@ -1,0 +1,44 @@
+{{- $d := partial "data.html" . -}}
+{{- $s := $d.site -}}
+{{- $c := $s.contacts -}}
+{{- $l := partial "contact-links.html" . -}}
+{{- $home := "/" | relLangURL -}}
+<footer class="site-footer" data-partial="partials/footer">
+  <div class="container site-footer__inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          {{ partial "monogram.html" (dict "letter" $s.monogram "class" "monogram--light") }}
+          <span class="footer-brand__name">{{ $s.fullName }}</span>
+        </div>
+        <p class="footer-muted">{{ $s.role }}. {{ $s.city }}, Україна.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col__title">{{ i18n "nav_contacts" }}</p>
+        {{- with $c.telegram }}<a href="{{ $l.telegram }}">Telegram @{{ strings.TrimPrefix "@" . }}</a>{{ end }}
+        {{- with $c.viber }}<a href="{{ $l.viber }}">Viber {{ . }}</a>{{ end }}
+        {{- with $c.phone }}<a href="{{ $l.phone }}">{{ . }}</a>{{ end }}
+        {{- with $c.email }}<a href="{{ $l.email }}">{{ . }}</a>{{ end }}
+        {{- if not (or $c.telegram $c.viber $c.phone $c.email) }}<a href="{{ $home }}#contacts">{{ i18n "nav_contacts" }} →</a>{{ end }}
+      </div>
+      <div class="footer-col">
+        <p class="footer-col__title">{{ i18n "usefulSections" }}</p>
+        <a href="{{ $home }}#services">{{ i18n "nav_services" }}</a>
+        {{- if partial "pricing-on.html" . }}<a href="{{ $home }}#pricing">{{ i18n "nav_pricing" }}</a>{{ end }}
+        <a href="{{ "/blog/" | relLangURL }}">{{ i18n "nav_blog" }}</a>
+        <a href="{{ "/calendar/" | relLangURL }}">{{ i18n "nav_calendar" }}</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col__title">{{ i18n "hours" }}</p>
+        <span>{{ $c.hours }}</span>
+        {{- with $c.hoursNote }}<span class="footer-muted">{{ . }}</span>{{ end }}
+        {{- range $k, $v := $s.socials }}{{ with $v }}<a href="{{ . }}" rel="me noopener">{{ title $k }}</a>{{ end }}{{ end }}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now.Year }} {{ $s.fullName }}</span>
+      {{- with $s.legal }}<span>{{ . }}</span>{{ end }}
+      {{- with site.GetPage "/privacy" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,28 @@
+title: "Беру на себе всю бухгалтерію — або лише ту частину, що потрібна вам"
+# icon: fop | company | report | salary | restore | chat
+# page: шлях до сторінки послуги в content/services/
+items:
+  - title: "Супровід ФОП 1–3 груп"
+    text: "Єдиний податок, ЄСВ, декларації та книга обліку доходів — вчасно і без штрафів."
+    icon: fop
+    page: "/services/fop"
+  - title: "Бухоблік ТОВ"
+    text: "Повний облік у BAS: первинка, банк, склад, закриття місяця та фінансова звітність."
+    icon: company
+    page: "/services/tov"
+  - title: "Звітність і декларації"
+    text: "Подаю звіти через M.E.Doc і стежу за кожним дедлайном замість вас."
+    icon: report
+    page: "/services/zvitnist"
+  - title: "Зарплата та кадри"
+    text: "Нарахування зарплати, відпускні й лікарняні, прийом і звільнення, звітність з ЄСВ та ПДФО."
+    icon: salary
+    page: "/services/zarplata"
+  - title: "Відновлення обліку"
+    text: "Наведу лад після попереднього бухгалтера або періоду, коли облік не вели зовсім."
+    icon: restore
+    page: "/services/vidnovlennia"
+  - title: "Консультації"
+    text: "Разові відповіді: вибір групи ФОП, лист із податкової, перевірка розрахунків."
+    icon: chat
+    page: "/services/konsultatsii"

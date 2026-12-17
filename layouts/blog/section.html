@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="container section section-head" data-partial="blog/list">
+  <div class="page-intro">
+    {{ partial "section-label.html" (dict "num" (i18n "blog") "label" (i18n "blogSub")) }}
+    <h1 class="page-title">{{ .Params.heading | default (i18n "blogTitle") }}</h1>
+    <p>{{ .Params.lead | default (i18n "blogIntro") }}</p>
+    {{ partial "blog-filters.html" (dict "current" "") }}
+  </div>
+  {{ partial "post-list.html" (dict "page" . "pages" .Pages.ByDate.Reverse) }}
+</div>
+{{ end }}

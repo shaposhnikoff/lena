@@ -1,0 +1,25 @@
+{{- /* Картка статті. Параметри: page, featured (bool) */ -}}
+{{- $p := .page -}}
+{{- $cover := $p.Resources.GetMatch "cover*" -}}
+{{- if not $cover }}{{ with $p.Params.cover }}{{ $cover = resources.Get . }}{{ end }}{{ end -}}
+{{- $cat := index ($p.Params.categories | default slice) 0 -}}
+{{- $meta := printf "%s · %d %s" ($p.Date.Format "02.01.2006") $p.ReadingTime (i18n "minRead") -}}
+{{- if .featured }}
+<a class="featured" href="{{ $p.RelPermalink }}">
+  {{ partial "picture.html" (dict "res" $cover "alt" "" "label" (i18n "cover") "ratio" "16x10" "sizes" "(min-width: 1200px) 572px, 100vw") }}
+  <div class="featured__body">
+    <span class="post-meta"><span class="post-meta__cat post-meta__cat--accent">{{ i18n "featured" }}</span><span>{{ with $cat }}· {{ . }} {{ end }}· {{ $meta }}</span></span>
+    <span class="featured__title">{{ $p.Title }}</span>
+    {{- with $p.Params.lead }}<span class="muted">{{ . }}</span>{{ end }}
+    <span class="link-more">{{ i18n "readArticle" }} →</span>
+  </div>
+</a>
+{{- else }}
+<a class="post-card{{ if not $cover }} post-card--text{{ end }}" href="{{ $p.RelPermalink }}">
+  {{- with $cover }}{{ partial "picture.html" (dict "res" . "alt" "" "ratio" "16x9" "sizes" "(min-width: 1200px) 378px, (min-width: 768px) 45vw, 100vw") }}{{ end }}
+  <span class="post-meta">{{ with $cat }}<span class="post-meta__cat">{{ . }}</span>{{ end }}<span>· {{ $meta }}</span></span>
+  <span class="post-card__title">{{ $p.Title }}</span>
+  {{- with $p.Params.lead }}<span class="post-card__text">{{ . }}</span>{{ end }}
+  {{- if not $cover }}<span class="link-more">{{ i18n "read" }} →</span>{{ end }}
+</a>
+{{- end }}

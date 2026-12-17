@@ -1,0 +1,19 @@
+{{- $sv := .d.services -}}
+<section id="services" class="section section--band" data-partial="sections/services">
+  <div class="container section-head reveal">
+    {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_services")) }}
+    <h2 class="h2 services-title">{{ $sv.title }}</h2>
+    <div class="cards">
+      {{- range $sv.items }}
+      <article class="card">
+        <span class="card__icon">{{ partial "icon.html" (dict "name" .icon "size" 32 "stroke" 1.4) }}</span>
+        <h3 class="card__title">{{ .title }}</h3>
+        <p class="card__text">{{ .text }}</p>
+        {{- with .page }}{{ with site.GetPage . }}
+        <a class="link-more" href="{{ .RelPermalink }}">{{ i18n "more" }}<span class="visually-hidden">: {{ .Title }}</span> →</a>
+        {{- end }}{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

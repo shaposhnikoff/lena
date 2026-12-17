@@ -1,0 +1,52 @@
+{{- $d := partial "data.html" . -}}
+{{- $s := $d.site -}}
+{{- $homeURL := "/" | relLangURL -}}
+{{- $prefix := cond .IsHome "" $homeURL -}}
+{{- $blogURL := "/blog/" | relLangURL -}}
+{{- $isBlog := or (eq .Section "blog") (eq .Type "categories") -}}
+<header class="site-header" data-partial="partials/header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ $homeURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+      {{ partial "monogram.html" (dict "letter" $s.monogram) }}
+      <span><span class="brand__name">{{ $s.fullName }}</span><span class="brand__role">{{ $s.roleShort }} · {{ $s.city }}</span></span>
+    </a>
+    <nav class="nav" aria-label="{{ i18n "mainMenu" }}">
+      {{- range $d.home.sections }}
+        {{- if and .nav (ne .enabled false) }}
+      <a href="{{ $prefix }}#{{ .id }}">{{ i18n (printf "nav_%s" .id) }}</a>
+        {{- end }}
+      {{- end }}
+      <a href="{{ $blogURL }}"{{ if $isBlog }} aria-current="page"{{ end }}>{{ i18n "nav_blog" }}</a>
+    </nav>
+    <div class="header-actions">
+      {{ partial "lang-switch.html" . }}
+      <a class="btn btn--primary btn--sm" href="{{ $prefix }}#contacts">{{ i18n "contact" }}</a>
+      <button class="burger" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false"
+        aria-label="{{ i18n "openMenu" }}" data-label-open="{{ i18n "openMenu" }}" data-label-close="{{ i18n "closeMenu" }}">
+        <span data-icon-open>{{ partial "icon.html" (dict "name" "menu") }}</span>
+        <span data-icon-close hidden>{{ partial "icon.html" (dict "name" "close") }}</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="{{ i18n "mobileMenu" }}">
+      <ul class="mobile-menu__list">
+        {{- $n := 0 }}
+        {{- range $d.home.sections }}
+          {{- if ne .enabled false }}
+            {{- if ne .id "hero" }}{{ $n = add $n 1 }}{{ end }}
+            {{- if .nav }}
+        <li><a href="{{ $prefix }}#{{ .id }}"><span>{{ i18n (printf "nav_%s" .id) }}</span><span class="mobile-menu__num">{{ printf "%02d" $n }}</span></a></li>
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        <li><a href="{{ $blogURL }}"><span>{{ i18n "nav_blog" }}</span><span class="mobile-menu__num" aria-hidden="true">→</span></a></li>
+        <li><a href="{{ "/calendar/" | relLangURL }}"><span>{{ i18n "nav_calendar" }}</span><span class="mobile-menu__num" aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      {{ partial "lang-switch.html" . }}
+      <a class="btn btn--accent" href="{{ $prefix }}#contacts">{{ i18n "cta" }}</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,22 @@
+{{- /* Список статей з пагінацією: перша на першій сторінці — головна. Параметри: page, pages */ -}}
+{{- $pag := .page.Paginate .pages -}}
+{{- $items := $pag.Pages -}}
+{{- if and (eq $pag.PageNumber 1) (gt (len $items) 0) }}
+  {{ partial "post-card.html" (dict "page" (index $items 0) "featured" true) }}
+  {{- $items = after 1 $items -}}
+{{- end }}
+{{- with $items }}
+<div class="post-grid">
+  {{- range . }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}
+</div>
+{{- end }}
+{{- if gt $pag.TotalPages 1 }}
+<nav aria-label="{{ i18n "pages" }}">
+  <ul class="pager">
+    {{- range $pag.Pagers }}
+    <li>{{ if eq . $pag }}<span aria-current="page">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}</li>
+    {{- end }}
+    {{- with $pag.Next }}<li class="pager__next"><a href="{{ .URL }}">{{ i18n "next" }} →</a></li>{{ end }}
+  </ul>
+</nav>
+{{- end }}

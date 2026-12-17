@@ -1,0 +1,30 @@
+{{- /* Schema.org: AccountingService + Person */ -}}
+{{- $s := (partial "data.html" .).site -}}
+{{- $c := $s.contacts -}}
+{{- $home := site.Home.Permalink -}}
+{{- $business := dict
+  "@type" "AccountingService"
+  "@id" (printf "%s#business" $home)
+  "name" $s.fullName
+  "description" site.Params.description
+  "url" $home
+  "image" (site.Params.ogImage | absURL)
+  "areaServed" (dict "@type" "Country" "name" "Україна")
+  "address" (dict "@type" "PostalAddress" "addressLocality" $s.city "addressCountry" "UA")
+  "founder" (dict "@id" (printf "%s#person" $home))
+-}}
+{{- with $c.phoneHref }}{{ $business = merge $business (dict "telephone" .) }}{{ end -}}
+{{- with $c.email }}{{ $business = merge $business (dict "email" .) }}{{ end -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" $home)
+  "name" $s.fullName
+  "jobTitle" $s.role
+  "worksFor" (dict "@id" (printf "%s#business" $home))
+  "url" $home
+-}}
+{{- $sameAs := slice -}}
+{{- range $k, $v := $s.socials }}{{ with $v }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end -}}
+{{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+{{- $ld := dict "@context" "https://schema.org" "@graph" (slice $business $person) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

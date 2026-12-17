@@ -1,0 +1,11 @@
+{{- $l := partial "contact-links.html" . -}}
+<section id="contact" class="section--primary" data-partial="sections/cta">
+  <div class="container cta-band__inner">
+    <h2 class="cta-band__title">{{ i18n "ctaBand" }}</h2>
+    <div class="btn-row">
+      <a class="btn btn--accent" href="{{ $l.telegram }}">{{ partial "icon.html" (dict "name" "telegram" "size" 20) }}Telegram</a>
+      <a class="btn btn--paper" href="{{ $l.viber }}">{{ partial "icon.html" (dict "name" "viber" "size" 20) }}Viber</a>
+      <a class="btn btn--ghost-light" href="{{ $l.phone }}">{{ partial "icon.html" (dict "name" "phone" "size" 20) }}{{ i18n "call" }}</a>
+    </div>
+  </div>
+</section>

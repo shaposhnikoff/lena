@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $home := "/" | relLangURL -}}
+<div class="container nf" data-partial="404">
+  <div class="nf__ledger">
+    <span class="nf__code">404</span>
+    <div class="ledger">
+      <div><span class="muted">{{ i18n "notFoundExpected" }}</span><span>1</span></div>
+      <div><span class="muted">{{ i18n "notFoundFound" }}</span><span>0</span></div>
+      <div><span>{{ i18n "notFoundDiff" }}</span><span>−1</span></div>
+    </div>
+  </div>
+  <div class="nf__text">
+    <h1 class="h2">{{ i18n "notFoundTitle" }}</h1>
+    <p class="muted">{{ i18n "notFoundText" }}</p>
+    <div class="btn-row">
+      <a class="btn btn--accent" href="{{ $home }}">{{ i18n "toHome" }}</a>
+      <a class="btn btn--outline" href="{{ (partial "contact-links.html" .).telegram }}">{{ i18n "writeTelegram" }}</a>
+    </div>
+    <nav class="nf__links" aria-label="{{ i18n "usefulSections" }}">
+      <a href="{{ $home }}#services">{{ i18n "nav_services" }}</a>
+      <a href="{{ "/blog/" | relLangURL }}">{{ i18n "nav_blog" }}</a>
+      <a href="{{ "/calendar/" | relLangURL }}">{{ i18n "nav_calendar" }}</a>
+    </nav>
+  </div>
+</div>
+{{ end }}

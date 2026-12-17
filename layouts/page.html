@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="container article">
+  <header class="article__narrow article__head">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="article__title">{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="article__lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="article__narrow prose">{{ .Content }}</div>
+</article>
+{{ end }}

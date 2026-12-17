@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- /* Головна збирається з секцій у порядку з data/<lang>/home.yaml.
+       Кожна секція — partial у layouts/_partials/sections/<id>.html.
+       Номери «01 — …» рахуються автоматично серед увімкнених секцій. */ -}}
+{{- $d := partial "data.html" . -}}
+{{- $n := 0 -}}
+{{- range $d.home.sections -}}
+  {{- if ne .enabled false -}}
+    {{- $num := "" -}}
+    {{- if ne .id "hero" }}{{ $n = add $n 1 }}{{ $num = printf "%02d" $n }}{{ end -}}
+    {{ partial (printf "sections/%s.html" .id) (dict "page" $ "d" $d "num" $num) }}
+  {{- end -}}
+{{- end -}}
+{{ end }}

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="container section section-head">
+  {{ partial "breadcrumbs.html" . }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="post-grid">
+    {{- range .Pages }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}
+  </div>
+</div>
+{{ end }}

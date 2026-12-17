@@ -1,0 +1,244 @@
+# Sveltia CMS — адмінка за адресою /admin/
+# Вхід: кнопка «Sign In with Token» (GitHub fine-grained token з доступом Contents: read/write
+# лише до репозиторію shaposhnikoff/lena) або OAuth через sveltia-cms-auth (див. README).
+backend:
+  name: github
+  repo: shaposhnikoff/lena
+  branch: main
+  # base_url: https://sveltia-cms-auth.<ваш-акаунт>.workers.dev
+  commit_messages:
+    create: "content: створено {{collection}} «{{slug}}»"
+    update: "content: оновлено {{collection}} «{{slug}}»"
+    delete: "content: видалено {{collection}} «{{slug}}»"
+
+site_url: https://shaposhnikoff.github.io/lena/
+display_url: https://shaposhnikoff.github.io/lena/
+media_folder: assets/images
+public_folder: images
+
+collections:
+  - name: blog
+    label: "Блог"
+    label_singular: "Стаття"
+    folder: content/blog
+    path: "{{slug}}/index"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "Заголовок", widget: string }
+      - { name: date, label: "Дата", widget: datetime }
+      - { name: lead, label: "Лід (1–2 речення під заголовком)", widget: text, required: false }
+      - { name: categories, label: "Категорії", widget: list, required: false, hint: "Наприклад: ФОП, ТОВ, Зарплата, Звітність" }
+      - { name: cover, label: "Обкладинка", widget: image, required: false }
+      - { name: draft, label: "Чернетка (не публікувати)", widget: boolean, default: true }
+      - { name: body, label: "Текст", widget: markdown, hint: "Виноски: {{< callout type=\"important\" >}}…{{< /callout >}}, type: important | deadline | example" }
+
+  - name: services
+    label: "Послуги (сторінки)"
+    label_singular: "Послуга"
+    folder: content/services
+    create: true
+    filter: { field: icon, pattern: "." }
+    fields:
+      - { name: title, label: "Назва", widget: string }
+      - { name: weight, label: "Порядок", widget: number, value_type: int }
+      - { name: icon, label: "Іконка", widget: select, options: [fop, company, report, salary, restore, chat] }
+      - { name: lead, label: "Підзаголовок", widget: text }
+      - { name: priceFrom, label: "Ціна «від»", widget: string, required: false }
+      - { name: priceUnit, label: "Одиниця ціни", widget: string, required: false, default: "грн/міс" }
+      - { name: included, label: "Що входить", widget: list, required: false }
+      - name: prices
+        label: "Таблиця цін"
+        widget: list
+        required: false
+        fields:
+          - { name: service, label: "Варіант", widget: string }
+          - { name: note, label: "Примітка", widget: string, required: false }
+          - { name: price, label: "Ціна від", widget: string }
+          - { name: unit, label: "Одиниця", widget: string, default: "грн/міс" }
+      - name: faq
+        label: "Питання"
+        widget: list
+        required: false
+        fields:
+          - { name: q, label: "Питання", widget: string }
+          - { name: a, label: "Відповідь", widget: text }
+      - { name: body, label: "Додатковий текст", widget: markdown, required: false }
+
+  - name: settings
+    label: "Головна і налаштування"
+    files:
+      - name: site
+        label: "Контакти й основні дані"
+        file: data/uk/site.yaml
+        fields:
+          - { name: name, label: "Імʼя", widget: string }
+          - { name: fullName, label: "Імʼя та прізвище", widget: string }
+          - { name: monogram, label: "Літера монограми", widget: string }
+          - { name: role, label: "Роль", widget: string }
+          - { name: roleShort, label: "Роль коротко", widget: string }
+          - { name: city, label: "Місто", widget: string }
+          - { name: trust, label: "Рядок довіри (під кнопками)", widget: list }
+          - name: promise
+            label: "Обіцянка"
+            widget: object
+            fields:
+              - { name: lead, label: "Початок", widget: string }
+              - { name: accent, label: "Підкреслена частина", widget: string }
+          - { name: intro, label: "Вступ", widget: text }
+          - { name: portrait, label: "Портрет", widget: image, required: false }
+          - { name: portraitAlt, label: "Опис портрета (alt)", widget: string }
+          - name: contacts
+            label: "Контакти"
+            widget: object
+            fields:
+              - { name: phone, label: "Телефон (як показувати)", widget: string, required: false }
+              - { name: phoneHref, label: "Телефон для дзвінка (+380…)", widget: string, required: false }
+              - { name: telegram, label: "Telegram (нік без @)", widget: string, required: false }
+              - { name: viber, label: "Viber (+380…)", widget: string, required: false }
+              - { name: email, label: "Email", widget: string, required: false }
+              - { name: hours, label: "Години роботи", widget: string }
+              - { name: hoursNote, label: "Примітка до годин", widget: string, required: false }
+              - { name: address, label: "Адреса", widget: string, required: false }
+              - { name: responseTime, label: "Час відповіді", widget: string }
+          - name: contactForm
+            label: "Форма звʼязку"
+            widget: object
+            fields:
+              - { name: action, label: "Адреса обробника (Formspree тощо)", widget: string, required: false, hint: "Порожньо — форма прихована" }
+          - name: socials
+            label: "Соцмережі"
+            widget: object
+            fields:
+              - { name: youtube, label: "YouTube", widget: string, required: false }
+              - { name: instagram, label: "Instagram", widget: string, required: false }
+          - { name: legal, label: "Реквізити внизу сторінки", widget: string, required: false }
+
+      - name: home
+        label: "Секції головної"
+        file: data/uk/home.yaml
+        fields:
+          - name: sections
+            label: "Секції (порядок важливий)"
+            widget: list
+            fields:
+              - { name: id, label: "Секція", widget: select, options: [hero, about, services, process, pricing, reviews, faq, contacts] }
+              - { name: nav, label: "У меню", widget: boolean, required: false, default: false }
+              - { name: enabled, label: "Показувати", widget: boolean, required: false, default: true }
+
+      - name: about
+        label: "Про мене"
+        file: data/uk/about.yaml
+        fields:
+          - { name: title, label: "Заголовок", widget: string }
+          - { name: paragraphs, label: "Абзаци", widget: list, field: { name: p, label: "Абзац", widget: text } }
+          - { name: image, label: "Фото за роботою", widget: image, required: false }
+          - { name: imageAlt, label: "Опис фото (alt)", widget: string }
+          - name: stats
+            label: "Цифри"
+            widget: list
+            fields:
+              - { name: value, label: "Число", widget: string }
+              - { name: label, label: "Підпис", widget: string }
+
+      - name: services
+        label: "Послуги (картки на головній)"
+        file: data/uk/services.yaml
+        fields:
+          - { name: title, label: "Заголовок секції", widget: string }
+          - name: items
+            label: "Картки"
+            widget: list
+            fields:
+              - { name: title, label: "Назва", widget: string }
+              - { name: text, label: "Опис", widget: text }
+              - { name: icon, label: "Іконка", widget: select, options: [fop, company, report, salary, restore, chat] }
+              - { name: page, label: "Сторінка послуги", widget: string, required: false, hint: "Наприклад /services/fop" }
+
+      - name: process
+        label: "Як ми працюємо"
+        file: data/uk/process.yaml
+        fields:
+          - { name: title, label: "Заголовок", widget: string }
+          - name: steps
+            label: "Кроки"
+            widget: list
+            fields:
+              - { name: title, label: "Крок", widget: string }
+              - { name: text, label: "Опис", widget: text }
+
+      - name: pricing
+        label: "Ціни"
+        file: data/uk/pricing.yaml
+        fields:
+          - { name: title, label: "Заголовок", widget: string }
+          - { name: intro, label: "Пояснення", widget: text }
+          - { name: cta, label: "Текст кнопки", widget: string }
+          - name: rows
+            label: "Рядки"
+            widget: list
+            fields:
+              - { name: service, label: "Послуга", widget: string }
+              - { name: note, label: "Примітка", widget: string, required: false }
+              - { name: price, label: "Ціна від", widget: string }
+              - { name: unit, label: "Одиниця", widget: string }
+
+      - name: reviews
+        label: "Відгуки"
+        file: data/uk/reviews.yaml
+        fields:
+          - { name: title, label: "Заголовок", widget: string }
+          - name: items
+            label: "Відгуки"
+            widget: list
+            fields:
+              - { name: quote, label: "Цитата", widget: text }
+              - { name: name, label: "Імʼя", widget: string }
+              - { name: meta, label: "Хто це (ФОП, сфера)", widget: string, required: false }
+              - { name: placeholder, label: "Це ще заглушка", widget: boolean, required: false, default: false }
+
+      - name: faq
+        label: "Питання"
+        file: data/uk/faq.yaml
+        fields:
+          - { name: title, label: "Заголовок", widget: string }
+          - name: items
+            label: "Питання"
+            widget: list
+            fields:
+              - { name: q, label: "Питання", widget: string }
+              - { name: a, label: "Відповідь", widget: text }
+              - { name: pricing, label: "Лише коли показані ціни", widget: boolean, required: false, default: false }
+
+      - name: calendar
+        label: "Податковий календар"
+        file: data/uk/calendar.yaml
+        fields:
+          - { name: year, label: "Рік", widget: string }
+          - { name: note, label: "Примітка", widget: text }
+          - name: nearest
+            label: "Найближчий дедлайн"
+            widget: object
+            fields:
+              - { name: date, label: "Дата", widget: string }
+              - { name: title, label: "Що", widget: string }
+          - name: categories
+            label: "Категорії платників"
+            widget: list
+            fields:
+              - { name: id, label: "Код", widget: string }
+              - { name: label, label: "Назва", widget: string }
+          - name: months
+            label: "Місяці"
+            widget: list
+            fields:
+              - { name: name, label: "Місяць", widget: string }
+              - name: items
+                label: "Строки"
+                widget: list
+                fields:
+                  - { name: day, label: "День", widget: string }
+                  - { name: title, label: "Що", widget: string }
+                  - { name: who, label: "Для кого (коди категорій)", widget: list }
+                  - { name: highlight, label: "Виділити", widget: boolean, required: false, default: false }

@@ -1,0 +1,12 @@
+{{- /*
+  Виноска для статей:
+  {{< callout type="important" >}}Текст{{< /callout >}}
+  {{< callout type="deadline" date="до 20.02" >}}Текст{{< /callout >}}
+  {{< callout type="example" title="Приклад розрахунку" >}}Markdown, таблиці{{< /callout >}}
+*/ -}}
+{{- $type := .Get "type" | default "important" -}}
+<aside class="callout callout--{{ $type }}">
+  <span class="callout__label">{{ partial "icon.html" (dict "name" (printf "callout-%s" $type) "size" 18) }}{{ with .Get "title" }}{{ . }}{{ else }}{{ i18n (printf "callout_%s" $type) }}{{ end }}</span>
+  {{- with .Get "date" }}<span class="callout__date">{{ . }}</span>{{ end }}
+  <div class="callout__body">{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}</div>
+</aside>

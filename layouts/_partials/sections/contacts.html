@@ -1,0 +1,37 @@
+{{- $s := .d.site -}}
+{{- $c := $s.contacts -}}
+{{- $l := partial "contact-links.html" .page -}}
+<section id="contacts" class="section section--primary" data-partial="sections/contacts">
+  <div class="container section-head">
+    {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_contacts")) }}
+    <div class="contacts-grid">
+      <div class="contacts-main">
+        <h2 class="h2">{{ i18n "replyWithin" }} {{ $c.responseTime }}</h2>
+        <div class="btn-row">
+          <a class="btn btn--accent" href="{{ $l.telegram }}">{{ partial "icon.html" (dict "name" "telegram" "size" 20) }}Telegram</a>
+          <a class="btn btn--paper" href="{{ $l.viber }}">{{ partial "icon.html" (dict "name" "viber" "size" 20) }}Viber</a>
+          <a class="btn btn--ghost-light" href="{{ $l.phone }}">{{ partial "icon.html" (dict "name" "phone" "size" 20) }}{{ i18n "call" }}</a>
+        </div>
+        <dl class="contact-list">
+          <div><dt>{{ i18n "phone" }}</dt><dd>{{ with $c.phone }}<a href="{{ $l.phone }}">{{ . }}</a>{{ else }}{{ i18n "toFill" }}{{ end }}</dd></div>
+          <div><dt>{{ i18n "email" }}</dt><dd>{{ with $c.email }}<a href="{{ $l.email }}">{{ . }}</a>{{ else }}{{ i18n "toFill" }}{{ end }}</dd></div>
+          <div><dt>{{ i18n "hours" }}</dt><dd>{{ $c.hours }}</dd></div>
+          {{- with $c.address }}
+          <div><dt>{{ i18n "address" }}</dt><dd>{{ . }}</dd></div>
+          {{- end }}
+        </dl>
+      </div>
+      {{- with $s.contactForm.action }}
+      <form class="form-card" action="{{ . }}" method="post">
+        <p class="form-card__title">{{ i18n "formTitle" }}</p>
+        <label class="field">{{ i18n "formName" }}<input type="text" name="name" autocomplete="name" placeholder="{{ i18n "formNamePh" }}" required></label>
+        <label class="field">{{ i18n "formContact" }}<input type="text" name="contact" autocomplete="tel" placeholder="{{ i18n "formContactPh" }}" required></label>
+        <label class="field">{{ i18n "formMessage" }}<textarea name="message" rows="4" placeholder="{{ i18n "formMessagePh" }}"></textarea></label>
+        <label class="hp-field" aria-hidden="true">Не заповнюйте<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn--primary" type="submit">{{ i18n "formSend" }}</button>
+        <p class="form-card__consent">{{ i18n "formConsent" }}</p>
+      </form>
+      {{- end }}
+    </div>
+  </div>
+</section>

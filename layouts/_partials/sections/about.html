@@ -1,0 +1,20 @@
+{{- $a := .d.about -}}
+<section id="about" class="container section section-head reveal" data-partial="sections/about">
+  {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_about")) }}
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="h2">{{ $a.title }}</h2>
+      {{- range $a.paragraphs }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+    {{ partial "picture.html" (dict "src" $a.image "alt" $a.imageAlt "label" (i18n "placeholderWork") "ratio" "3x2") }}
+  </div>
+  {{- with $a.stats }}
+  <ul class="stats">
+    {{- range . }}
+    <li><span class="stats__value">{{ .value }}</span><span class="stats__label">{{ .label }}</span></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>

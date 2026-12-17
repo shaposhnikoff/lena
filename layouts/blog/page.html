@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $s := (partial "data.html" .).site -}}
+{{- $cover := .Resources.GetMatch "cover*" -}}
+{{- if not $cover }}{{ with .Params.cover }}{{ $cover = resources.Get . }}{{ end }}{{ end -}}
+<article class="container article" data-partial="blog/single">
+  <header class="article__narrow article__head">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="post-meta">
+      {{- range first 1 (.GetTerms "categories") }}<a class="post-meta__cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+      <span>· <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time> · {{ .ReadingTime }} {{ i18n "minReading" }}</span>
+    </p>
+    <h1 class="article__title">{{ .Title }}</h1>
+    {{- with .Params.lead }}<p class="article__lead">{{ . }}</p>{{ end }}
+    <div class="author-row">
+      {{ partial "monogram.html" (dict "letter" $s.monogram "class" "monogram--sm") }}
+      <span><strong>{{ $s.fullName }}</strong><span class="muted">{{ $s.role }}</span></span>
+    </div>
+  </header>
+
+  {{- with $cover }}
+  <div class="article__cover">{{ partial "picture.html" (dict "res" . "alt" "" "ratio" "2x1" "eager" true "sizes" "(min-width: 1100px) 1000px, 100vw") }}</div>
+  {{- end }}
+
+  <div class="article__narrow">
+    <div class="prose">{{ .Content }}</div>
+
+    <aside class="author-box">
+      {{- with $s.portrait }}{{ with resources.Get . }}{{ $a := .Fill "176x176 webp q82" }}<img class="author-box__photo" src="{{ $a.RelPermalink }}" width="88" height="88" alt="">{{ end }}{{ else }}{{ partial "monogram.html" (dict "letter" $s.monogram) }}{{ end }}
+      <div class="author-box__text">
+        <span class="author-box__name">{{ $s.fullName }}</span>
+        <span class="muted">{{ $s.role }}. {{ index ($s.trust | default (slice "")) 0 }}.</span>
+      </div>
+      <a class="btn btn--accent btn--sm" href="{{ "/#contacts" | relLangURL }}">{{ i18n "askQuestion" }}</a>
+    </aside>
+  </div>
+</article>
+
+{{- $related := first 3 (site.RegularPages.Related .) }}
+{{- with $related }}
+<section class="section section--band" data-partial="blog/related">
+  <div class="container section-head">
+    {{ partial "section-label.html" (dict "num" (i18n "more_short") "label" (i18n "relatedTitle")) }}
+    <div class="post-grid">
+      {{- range . }}
+      <a class="post-card post-card--text" href="{{ .RelPermalink }}">
+        <span class="post-meta">{{ range first 1 (.GetTerms "categories") }}<span class="post-meta__cat">{{ .LinkTitle }}</span>{{ end }}<span>· {{ .ReadingTime }} {{ i18n "minRead" }}</span></span>
+        <span class="post-card__title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

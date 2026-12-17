@@ -1,0 +1,14 @@
+{{- $p := .d.pricing -}}
+<section id="pricing" class="container section section--flush-top section-head reveal" data-partial="sections/pricing">
+  {{ partial "section-label.html" (dict "num" .num "label" (i18n "label_pricing")) }}
+  <div class="split">
+    <div class="split__aside">
+      <h2 class="h2">{{ $p.title }}</h2>
+      <p class="muted">{{ $p.intro }}</p>
+      {{- with $p.cta }}<a class="btn btn--outline" href="#contacts">{{ . }}</a>{{ end }}
+    </div>
+    <div class="split__main">
+      {{ partial "price-table.html" (dict "rows" $p.rows) }}
+    </div>
+  </div>
+</section>

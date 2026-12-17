@@ -1,0 +1,10 @@
+{{- /* Категорії блогу. Параметр: current (назва поточної категорії або "") */ -}}
+<nav aria-label="{{ i18n "categories" }}">
+  <ul class="chips">
+    <li><a class="chip" href="{{ "/blog/" | relLangURL }}"{{ if not .current }} aria-current="page"{{ end }}>{{ i18n "all" }}</a></li>
+    {{- range site.Taxonomies.categories.ByCount }}
+    <li><a class="chip" href="{{ .Page.RelPermalink }}"{{ if eq .Page.Title $.current }} aria-current="page"{{ end }}>{{ .Page.Title }}</a></li>
+    {{- end }}
+    <li><a class="chip chip--accent" href="{{ "/calendar/" | relLangURL }}">{{ i18n "nav_calendar" }} →</a></li>
+  </ul>
+</nav>

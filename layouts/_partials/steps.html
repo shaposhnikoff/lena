@@ -1,0 +1,10 @@
+{{- /* Нумеровані кроки. Параметр: steps (список {title, text}) */ -}}
+<ol class="steps">
+  {{- range $i, $s := .steps }}
+  <li class="step">
+    <span class="step__num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+    <h3 class="step__title">{{ $s.title }}</h3>
+    <p class="step__text">{{ $s.text }}</p>
+  </li>
+  {{- end }}
+</ol>

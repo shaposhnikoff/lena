@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $cal := (partial "data.html" .).calendar -}}
+{{- $cats := dict -}}
+{{- range $cal.categories }}{{ $cats = merge $cats (dict .id .label) }}{{ end -}}
+<div class="container section section-head" data-partial="calendar/list">
+  <div class="cal-intro">
+    <div class="cal-intro__text">
+      {{ partial "section-label.html" (dict "num" (i18n "calendar") "label" (i18n "calendarSub")) }}
+      <h1 class="page-title">{{ i18n "calendarTitle" }} {{ $cal.year }}</h1>
+      <p class="muted">{{ i18n "calendarIntro" }}</p>
+    </div>
+    {{- with $cal.nearest }}
+    <aside class="deadline-card">
+      <span class="deadline-card__label">{{ partial "icon.html" (dict "name" "callout-deadline" "size" 18) }}{{ i18n "nearestDeadline" }}</span>
+      <span class="deadline-card__date">{{ .date }}</span>
+      <span>{{ .title }}</span>
+    </aside>
+    {{- end }}
+  </div>
+
+  <div class="stack">
+    <ul class="chips" aria-label="{{ i18n "payerCategories" }}">
+      <li><button class="chip" type="button" data-cal-filter="all" aria-pressed="true">{{ i18n "all" }}</button></li>
+      {{- range $cal.categories }}
+      <li><button class="chip" type="button" data-cal-filter="{{ .id }}" aria-pressed="false">{{ .label }}</button></li>
+      {{- end }}
+    </ul>
+    <p class="muted">{{ $cal.note }}</p>
+  </div>
+
+  {{- range $i, $m := $cal.months }}
+  <section class="month" data-month>
+    <div class="month__head">
+      <span class="month__num">{{ printf "%02d" (add $i 1) }}</span>
+      <h2 class="month__name">{{ $m.name }}</h2>
+    </div>
+    <ol class="month__list">
+      {{- range $m.items }}
+      <li class="deadline{{ if .highlight }} deadline--hot{{ end }}" data-who="{{ delimit .who " " }}">
+        <span class="deadline__day">{{ .day }}</span>
+        <span class="deadline__title"><span>{{ .title }}</span>{{ if .highlight }}<span class="deadline__flag">{{ i18n "nearestDeadline" }}</span>{{ end }}</span>
+        <span class="deadline__tags">{{ range .who }}<span class="tag">{{ index $cats . }}</span>{{ end }}</span>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <div class="note-band">
+    <p>{{ i18n "calendarCta" }}</p>
+    <a class="btn btn--accent" href="{{ "/#contacts" | relLangURL }}">{{ i18n "cta" }}</a>
+  </div>
+</div>
+{{ end }}

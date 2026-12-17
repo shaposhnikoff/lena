@@ -1,0 +1,55 @@
+# Базовий URL підставляє workflow (actions/configure-pages).
+# Для локальної розробки: hugo server
+baseURL = "https://shaposhnikoff.github.io/lena/"
+title = "Олена [Прізвище] — бухгалтер для ФОП та малого бізнесу"
+defaultContentLanguage = "uk"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+timeZone = "Europe/Kyiv"
+summaryLength = 30
+
+[languages]
+  [languages.uk]
+    locale = "uk-UA"
+    label = "UA"
+    weight = 1
+  # Друга мова — розкоментувати, додати data/en/*, i18n/en.yaml вже є,
+  # і контент у content/en/ (або translationKey у front matter).
+  # [languages.en]
+  #   locale = "en"
+  #   label = "EN"
+  #   weight = 2
+  #   contentDir = "content/en"
+
+[params]
+  description = "Бухгалтер для ФОП, ТОВ та приватних осіб у [Місто]: облік, звітність, податки, зарплата. Пояснюю простими словами і нагадую про платежі заздалегідь."
+  ogImage = "images/og-default.png"
+
+[taxonomies]
+  category = "categories"
+
+[pagination]
+  pagerSize = 9
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.goldmark.parser.attribute]
+    block = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[imaging]
+  resampleFilter = "lanczos"
+  [imaging.webp]
+    quality = 82
+  [imaging.jpeg]
+    quality = 82
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]
+
+[sitemap]
+  changeFreq = "monthly"

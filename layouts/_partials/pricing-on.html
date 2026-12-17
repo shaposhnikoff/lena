@@ -1,0 +1,6 @@
+{{- /* true, якщо секція цін увімкнена в data/<lang>/home.yaml */ -}}
+{{- $on := false -}}
+{{- range (partial "data.html" .).home.sections -}}
+  {{- if and (eq .id "pricing") (ne .enabled false) -}}{{- $on = true -}}{{- end -}}
+{{- end -}}
+{{- return $on -}}

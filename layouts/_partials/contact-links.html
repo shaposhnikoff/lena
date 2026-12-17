@@ -1,0 +1,8 @@
+{{- /* Посилання на месенджери. Порожнє значення в site.yaml — посилання на блок контактів. */ -}}
+{{- $c := (partial "data.html" .).site.contacts -}}
+{{- $fallback := "/#contacts" | relLangURL -}}
+{{- $tg := $fallback -}}{{- with $c.telegram -}}{{- $tg = printf "https://t.me/%s" (strings.TrimPrefix "@" .) -}}{{- end -}}
+{{- $vb := $fallback -}}{{- with $c.viber -}}{{- $vb = printf "viber://chat?number=%s" (replace . "+" "%2B") -}}{{- end -}}
+{{- $tel := $fallback -}}{{- with $c.phoneHref -}}{{- $tel = printf "tel:%s" . -}}{{- end -}}
+{{- $mail := $fallback -}}{{- with $c.email -}}{{- $mail = printf "mailto:%s" . -}}{{- end -}}
+{{- return dict "telegram" ($tg | safeURL) "viber" ($vb | safeURL) "phone" ($tel | safeURL) "email" ($mail | safeURL) -}}
