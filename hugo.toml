@@ -1,7 +1,7 @@
 # Базовий URL підставляє workflow (actions/configure-pages).
 # Для локальної розробки: hugo server
 baseURL = "https://lena.shaposhnikoff.dev/"
-title = "Олена [Прізвище] — бухгалтер для ФОП та малого бізнесу"
+title = "Олена Шапошнікова — бухгалтер для ФОП та малого бізнесу"
 defaultContentLanguage = "uk"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
